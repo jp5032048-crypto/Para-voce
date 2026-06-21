@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenho um mistério para você...</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #1a1a2e; /* Um fundo escuro moderno */
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background-color: #161623;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            max-width: 400px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 24px;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: #e94560; /* Rosa/Vermelho neon */
+            min-height: 80px; /* Mantém o tamanho fixo pro texto não pular */
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 60px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 16px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-avancar {
+            background: linear-gradient(45deg, #e94560, #ff6b6b);
+            color: white;
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-avancar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(233, 69, 96, 0.6);
+        }
+
+        .btn-nao {
+            background-color: #333;
+            color: #bbb;
+        }
+
+        .btn-nao:hover {
+            background-color: #444;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="texto-etapa">Oi! Preparei algo rápido. Você tem 1 minuto livre agora? 🤔</h1>
+        
+        <div class="btn-container" id="container-botoes">
+            <!-- Os botões mudam dinamicamente via JS -->
+            <button class="btn-avancar" onclick="proximaEtapa()">Sim, tenho!</button>
+        </div>
+    </div>
+
+    <script>
+        let etapaAtual = 0;
+
+        // Lista de frases mantendo a sequência que você curtiu
+        const etapas = [
+            {
+                texto: "Ótimo! Prometo que vai valer a pena clicar até o final...",
+                botaoTexto: "Beleza, manda ver ➡️"
+            },
+            {
+                texto: "Sabe, tem uma pessoa que passa metade do dia pensando em você e a outra metade conversando com você no WhatsApp...",
+                botaoTexto: "Sério? Quem? 👀"
+            },
+            {
+                texto: "Essa pessoa sou eu, óbvio! Kkkk E eu queria te fazer uma pergunta que já faz um tempinho que está na minha cabeça...",
+                botaoTexto: "Pode perguntar! 😳"
+            },
+            {
+                texto: "Me responde sinceramente na mensagem pra mim não criar expectativa por favor: Quer namorar comigo? ❤️",
+                final: true 
+            }
+        ];
+
+        function proximaEtapa() {
+            if (etapaAtual < etapas.length) {
+                // Correção do bug anterior: removida a variável errada
+                const infoEtapa = etapas[etapaAtual];
+                
+                document.getElementById('texto-etapa').innerText = infoEtapa.texto;
+                
+                if (infoEtapa.final) {
+                    // Botões normais e fixos para resposta sincera
+                    document.getElementById('container-botoes').innerHTML = `
+                        <button class="btn-avancar" onclick="resposta('sim')">SIM!</button>
+                        <button class="btn-nao" onclick="resposta('nao')">NÃO</button>
+                    `;
+                } else {
+                    // Atualiza o texto do botão avançar comum
+                    document.getElementById('container-botoes').innerHTML = `
+                        <button class="btn-avancar" onclick="proximaEtapa()">${infoEtapa.botaoTexto}</button>
+                    `;
+                }
+                
+                etapaAtual++;
+            }
+        }
+
+        // Respostas limpas e diretas
+        function resposta(tipo) {
+            const textoEtapa = document.getElementById('texto-etapa');
+            const containerBotoes = document.getElementById('container-botoes');
+            
+            if (tipo === 'sim') {
+                textoEtapa.innerText = "Melhor decisão de todas! Sabia que você ia aceitar. Te amo! 🥰❤️";
+            } else {
+                textoEtapa.innerText = "Tudo bem, eu respeito muito a sua sinceridade. Obrigado por responder e ser direta comigo. Valeu de verdade.";
+            }
+            
+            containerBotoes.innerHTML = ""; // Some com os botões após o clique
+        }
+    </script>
+</body>
+</html>
